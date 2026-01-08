@@ -1,0 +1,25 @@
+<section style="max-width:600px;margin:0 auto;padding:24px;text-align:center;font-family:system-ui, sans-serif;">
+  <h2 style="font-size:22px;font-weight:700;margin-bottom:16px;">Şərhlər ({{ comments.count }})</h2>
+
+  <form method="post" style="display:grid;gap:12px;margin-bottom:24px;">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Adınız" required style="padding:10px;border:1px solid #ddd;border-radius:8px;text-align:center;">
+    <input type="email" name="email" placeholder="Email ünvanınız" required style="padding:10px;border:1px solid #ddd;border-radius:8px;text-align:center;">
+    <textarea id="comment" name="body" rows="4" placeholder="Fikrinizi bildirin..." required style="padding:10px;border:1px solid #ddd;border-radius:8px;resize:vertical;text-align:left;"></textarea>
+    <button type="submit" style="padding:10px 14px;border:none;border-radius:8px;background:#2563eb;color:white;font-weight:600;cursor:pointer;">Göndər</button>
+  </form>
+
+  <div style="display:grid;gap:12px;">
+    {% for comment in comments %}
+    <article style="padding:12px;border:1px solid #eee;border-radius:10px;background:#fafafa;text-align:left;">
+      <p style="margin:0 0 6px;font-weight:600;">
+        {{ comment.name }}
+        <span style="color:#6b7280;font-weight:500;">— <time datetime="{{ comment.created_at }}" title="{{ comment.created_at }}">{{ comment.created_at|date:"d M, Y" }}</time></span>
+      </p>
+      <p style="margin:0;color:#4b5563;">{{ comment.body }}</p>
+    </article>
+    {% empty %}
+    <p style="color:#9ca3af;font-style:italic;margin:0;">Hələ heç kim şərh yazmayıb.</p>
+    {% endfor %}
+  </div>
+</section>

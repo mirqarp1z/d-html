@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-5 py-10">
+    <h1 class="text-3xl font-bold text-center mb-6">Etiket Axtarışı</h1>
+
+    <div class="max-w-md mx-auto mb-10">
+        <form method="GET" action="{% url 'tags_list' %}" class="flex gap-2">
+            <input 
+                type="text" 
+                name="q" 
+                value="{{ query|default:'' }}" 
+                placeholder="Tag adı yazın..." 
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+            <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
+                Axtar
+            </button>
+            {% if query %}
+                <a href="{% url 'tags_list' %}" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">
+                    Sıfırla
+                </a>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4">
+        {% for tag in taglar %}
+            <div class="bg-white border border-indigo-200 rounded-full px-6 py-2 shadow-sm">
+                <span class="text-indigo-600 font-semibold">#{{ tag.name }}</span>
+            </div>
+        {% empty %}
+            <div class="text-center w-full">
+                <p class="text-red-500">Təəssüf ki, "<strong>{{ query }}</strong>" uyğun tag tapılmadı.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

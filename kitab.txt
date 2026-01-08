@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<section style="max-width:720px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;text-align:center;">
+  <h1 style="font-size:24px;font-weight:700;margin-bottom:12px;">Kitablar Siyahısı</h1>
+  <ul style="list-style:none;padding:0;margin:0;display:grid;gap:12px;">
+    {% for kitab in kitablar %}
+    <li style="padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;background:#fafafa;text-align:left;">
+      <div style="font-size:18px;font-weight:700;margin-bottom:6px;">{{ kitab.title }}</div>
+      <div style="color:#4b5563;font-size:14px;">
+        Səhifə: <strong style="color:#111827;">{{ kitab.page }}</strong> ·
+        Author: <strong style="color:#111827;">{{ kitab.Author }}</strong>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
